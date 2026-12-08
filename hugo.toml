@@ -1,7 +1,7 @@
 # Site settings
 baseURL = "https://music.borson.fr/"
 languageCode = "fr-fr"
-title = "Musica Figa"
+title = "La musique qu'elle est bien."
 theme = "lug"
 
 [params]
