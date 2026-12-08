@@ -5,7 +5,7 @@ draft: false
 description: ""
 thumb: "images/thumbs/slick-rick-i-run-this.jpg"
 alt: "Slick Rick - I Run This"
-tags: []
+tags: ["hip-hop"]
 categories: []
 ---
 

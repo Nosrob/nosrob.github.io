@@ -5,7 +5,7 @@ draft: false
 description: ""
 thumb: "images/thumbs/souleance-jazz-et-the-vert.png"
 alt: "Souleance - Jazz et thé vert"
-tags: []
+tags: ["hip-hop", "funk"]
 categories: []
 ---
 

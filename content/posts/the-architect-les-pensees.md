@@ -5,7 +5,7 @@ draft: false
 description: ""
 thumb: "images/thumbs/the-architect-les-pensees.jpg"
 alt: "The Architect - Les Pensées"
-tags: []
+tags: ["trip-hop", "electro"]
 categories: []
 ---
 

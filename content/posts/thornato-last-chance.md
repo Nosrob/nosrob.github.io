@@ -5,7 +5,7 @@ draft: false
 description: ""
 thumb: "images/thumbs/thornato-last-chance.jpg"
 alt: "Thornato (feat. The Spy from Cairo) - Last Chance"
-tags: []
+tags: ["electro", "world"]
 categories: []
 ---
 

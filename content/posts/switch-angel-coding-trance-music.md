@@ -5,7 +5,7 @@ draft: false
 description: ""
 thumb: "images/thumbs/switch-angel-coding-trance-music.jpg"
 alt: "Switch Angel Coding Trance Music"
-tags: [trance,electronic,coding]
+tags: ["trance", "electronic", "coding"]
 categories: []
 ---
 

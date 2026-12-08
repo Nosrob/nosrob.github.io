@@ -5,7 +5,7 @@ draft: false
 description: ""
 thumb: "images/thumbs/malikmusique-gurd.jpg"
 alt: "Malikmusique - Gurd"
-tags: []
+tags: ["découverte"]
 categories: []
 ---
 

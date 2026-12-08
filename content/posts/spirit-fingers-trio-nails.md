@@ -5,7 +5,7 @@ draft: false
 description: ""
 thumb: "images/thumbs/spirit-fingers-trio-nails.jpg"
 alt: "Spirit Fingers Trio - Nails"
-tags: []
+tags: ["jazz"]
 categories: []
 ---
 

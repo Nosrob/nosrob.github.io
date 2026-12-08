@@ -5,7 +5,7 @@ draft: false
 description: ""
 thumb: "images/thumbs/kurup-joeira.png"
 alt: "Kurup - Joeira"
-tags: []
+tags: ["electro", "downtempo"]
 categories: []
 ---
 

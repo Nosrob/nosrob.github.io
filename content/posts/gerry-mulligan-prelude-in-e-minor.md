@@ -5,7 +5,7 @@ draft: false
 description: ""
 thumb: "images/thumbs/gerry-mulligan-prelude-in-e-minor.jpg"
 alt: "Gerry Mulligan - Prelude In E Minor"
-tags: []
+tags: ["jazz"]
 categories: []
 ---
 

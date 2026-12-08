@@ -5,7 +5,7 @@ draft: false
 description: ""
 thumb: "images/thumbs/thibaut-garcia-una-limosnita-por-el-amor-de-dios.jpg"
 alt: "Una Limosnita"
-tags: [classical]
+tags: ["classical", "guitar"]
 categories: []
 ---
 

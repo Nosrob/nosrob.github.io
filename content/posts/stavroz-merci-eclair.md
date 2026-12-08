@@ -5,7 +5,7 @@ draft: false
 description: ""
 thumb: "images/thumbs/stavroz-merci-eclair.jpg"
 alt: "Stavroz - Merci Éclair"
-tags: []
+tags: ["electro", "downtempo"]
 categories: []
 ---
 

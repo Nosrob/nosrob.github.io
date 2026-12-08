@@ -5,7 +5,7 @@ draft: false
 description: ""
 thumb: "images/thumbs/thylacine-anatolia.jpg"
 alt: "Thylacine - Anatolia"
-tags: []
+tags: ["electro"]
 categories: []
 ---
 

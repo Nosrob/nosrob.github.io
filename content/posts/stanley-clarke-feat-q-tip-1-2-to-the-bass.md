@@ -1,5 +1,5 @@
 ---
-title: "1, 2, To the Bass - Stanley Clarke feat Q-Tip"
+title: "Stanley Clarke feat Q-Tip - 1, 2, To the Bass"
 date: 2025-10-05T20:20:00+01:00
 draft: false
 thumb: "images/thumbs/stanley-clarke-feat-q-tip-1-2-to-the-bass.jpg"

@@ -5,7 +5,7 @@ draft: false
 description: ""
 thumb: "images/thumbs/jean-du-voyage-melisma.jpg"
 alt: "Jean du Voyage - Melisma"
-tags: []
+tags: ["electro", "downtempo"]
 categories: []
 ---
 

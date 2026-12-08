@@ -5,7 +5,7 @@ draft: false
 description: ""
 thumb: "images/thumbs/tommy-emmanuel-lewis-and-clark.jpg"
 alt: "Tommy Emmanuel - Lewis and Clark"
-tags: []
+tags: ["guitar", "folk"]
 categories: []
 ---
 

@@ -1,5 +1,5 @@
 ---
-title: "Pinche Funky Disco - Ubaruh"
+title: "Ubaruh - Pinche Funky Disco"
 date: 2025-10-21T18:40:00+02:00
 draft: false
 thumb: "images/thumbs/ubaruh-pinche-funky-disco.jpg"

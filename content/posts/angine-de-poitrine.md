@@ -5,7 +5,7 @@ draft: false
 description: ""
 thumb: "images/thumbs/angine-de-poitrine.jpg"
 alt: "Angine de Poitrine"
-tags: []
+tags: ["rock", "math-rock"]
 categories: []
 ---
 

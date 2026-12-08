@@ -5,7 +5,7 @@ draft: false
 description: ""
 thumb: "images/thumbs/nicolas-jaar-variations.png"
 alt: "Nicolas Jaar - Variations"
-tags: []
+tags: ["electronic"]
 categories: []
 ---
 

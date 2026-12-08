@@ -5,7 +5,7 @@ draft: false
 description: ""
 thumb: "images/thumbs/mouse-on-the-keys-spectres-de-mouse.jpg"
 alt: "mouse on the keys - spectres de mouse"
-tags: []
+tags: ["jazz", "post-rock"]
 categories: []
 ---
 

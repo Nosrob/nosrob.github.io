@@ -5,7 +5,7 @@ draft: false
 description: ""
 thumb: "images/thumbs/Vicious-cabaret.jpg"
 alt: "V For Vendetta (David J) - This Vicious Cabaret"
-tags: []
+tags: ["cabaret"]
 categories: []
 ---
 
