@@ -1,4 +1,17 @@
 			<header class="clearfix">
-				<button id="theme-toggle" class="theme-toggle" title="Toggle theme">○</button>
+				<div class="grid-align header-actions"><button id="theme-toggle" class="theme-toggle" title="Toggle theme">○</button></div>
 				<h1>{{ with .Site.Params.title }}{{ . | markdownify }}{{ end }}<span>{{ with .Site.Params.subtitle }}{{ . | markdownify }}{{ end }}</span></h1>
+				{{- /* Onde centrale : sinusoïde sous enveloppe en cloche décentrée et modulée (asymétrique), plate aux deux bouts
+				       pour se raccorder aux lignes tirées en CSS (.waveform::before/::after). */ -}}
+				{{- $pts := slice }}
+				{{- range $x := seq 0 240 }}
+					{{- $t := sub (float $x) 110 }}
+					{{- $u := div $t (cond (lt $t 0) 38.0 52.0) }}
+					{{- $mod := add 0.72 (mul 0.28 (math.Sin (add (mul $t 0.16) 1.6))) }}
+					{{- $y := sub 40 (mul 40 (mul $mod (mul (math.Pow 2.718 (mul -1 (mul $u $u))) (math.Sin (mul $t 0.21))))) }}
+					{{- $pts = $pts | append (printf "%d,%.1f" $x $y) }}
+				{{- end }}
+				<div class="waveform" aria-hidden="true">
+					<svg viewBox="0 0 240 80"><polyline points="{{ delimit $pts " " }}"/></svg>
+				</div>
 			</header>

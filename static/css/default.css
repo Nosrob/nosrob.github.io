@@ -7,6 +7,7 @@
 	--link-color: #555;
 	--header-bg: transparent;
 	--content-bg: #fff;
+	--scrim: rgba(255, 255, 255, 0.7);
 }
 
 [data-theme="dark"] {
@@ -15,6 +16,7 @@
 	--link-color: #ccc;
 	--header-bg: #222;
 	--content-bg: #2a2a2a;
+	--scrim: rgba(26, 26, 26, 0.68);
 }
 
 html { height: 100%; }
@@ -122,4 +124,56 @@ a {
 
 .container > header {
 	position: relative;
+}
+
+/* Header : onde centrale prolongée par une ligne plate sur toute la largeur */
+.container > header {
+	width: 100%;
+	max-width: none;
+	padding: 44px 0 24px;
+}
+
+.waveform {
+	display: flex;
+	align-items: center;
+	color: var(--text-color);
+}
+
+.waveform::before,
+.waveform::after {
+	content: "";
+	flex: 1;
+	height: 4px;
+	background: currentColor;
+}
+
+.waveform svg {
+	flex: none;
+	width: 240px;
+	height: 80px;
+	fill: none;
+	stroke: currentColor;
+	stroke-width: 4;
+	stroke-linejoin: round;
+}
+
+.header-actions {
+	position: absolute;
+	top: 20px;
+	left: 0;
+	right: 0;
+}
+
+.theme-toggle {
+	position: static;
+	justify-self: end;
+}
+
+@media screen and (max-width: 650px) {
+	.theme-toggle { margin-left: auto; }
+}
+
+/* Pied de page vide : juste de l'air sous la grille */
+.site-footer {
+	height: 48px;
 }

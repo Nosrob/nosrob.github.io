@@ -46,14 +46,14 @@
     }
     
     function toggleTheme() {
-        const currentTheme = getStoredTheme() || 'light';
+        const currentTheme = getStoredTheme() || 'dark';
         const nextTheme = getNextTheme(currentTheme);
         setStoredTheme(nextTheme);
         applyTheme(nextTheme);
     }
     
     function initTheme() {
-        const storedTheme = getStoredTheme() || 'light';
+        const storedTheme = getStoredTheme() || 'dark';
         applyTheme(storedTheme);
         
         // Listen for system theme changes when in system mode
@@ -75,7 +75,7 @@
         if (button) {
             button.addEventListener('click', toggleTheme);
             // Reapply theme to update button text
-            const currentTheme = getStoredTheme() || 'light';
+            const currentTheme = getStoredTheme() || 'dark';
             applyTheme(currentTheme);
         }
     });

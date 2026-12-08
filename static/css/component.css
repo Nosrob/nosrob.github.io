@@ -1,15 +1,25 @@
+/* .grid-align reprend les colonnes de la grille : son enfant (1 / -1) a
+   exactement la largeur des pochettes, pour y aligner boutons et actions. */
+.og-grid,
+.grid-align {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, 250px);
+	gap: 16px;
+	justify-content: center;
+}
+
+.grid-align > * {
+	grid-column: 1 / -1;
+}
+
 .og-grid {
 	list-style: none;
 	padding: 20px 0;
 	margin: 0 auto;
-	text-align: center;
 	width: 100%;
 }
 
 .og-grid li {
-	display: inline-block;
-	margin: 10px 5px 0 5px;
-	vertical-align: top;
 	height: 250px;
 }
 
@@ -22,49 +32,113 @@
 }
 
 .og-grid li > a img {
-	border-radius: 12px;
+	border-radius: 5px;
 	box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
-	transition: transform 0.2s ease, box-shadow 0.2s ease;
+	transition: box-shadow 0.2s ease;
 	width: 250px;
 	height: 250px;
 	object-fit: cover;
 	object-position: center;
 }
 
+.og-grid li > a {
+	transition: transform 0.2s ease;
+}
+
+.og-grid li > a:hover {
+	transform: translateY(-2px) scale(1.02);
+}
+
 .og-grid li > a:hover img {
-	transform: translateY(-2px);
 	box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
 }
 
-.og-grid li.og-expanded > a::after {
-	top: auto;
-	border: solid transparent;
-	content: " ";
-	height: 0;
-	width: 0;
+.og-title {
 	position: absolute;
+	left: 0;
+	right: 0;
+	bottom: 0;
+	padding: 40px 14px 12px;
+	border-radius: 0 0 5px 5px;
+	background: linear-gradient(transparent, rgba(0, 0, 0, 0.8));
+	color: #fff;
+	font-size: 14px;
+	font-weight: 400;
+	line-height: 1.3;
+	text-align: left;
+	opacity: 0;
+	transition: opacity 0.2s ease;
 	pointer-events: none;
-	border-bottom-color: var(--content-bg);
-	border-width: 15px;
-	left: 50%;
-	margin: -20px 0 0 -15px;
 }
 
+.og-grid li > a:hover .og-title,
+.og-grid li > a:focus-visible .og-title {
+	opacity: 1;
+}
+
+/* Écrans tactiles : pas de survol, titre toujours visible */
+@media (hover: none) {
+	.og-title { opacity: 1; }
+}
+
+/* Panneau : fond = pochette recadrée (cover), centrée et floutée, sous un voile
+   de la couleur du thème. Les 10px du haut portent la flèche, découpée par
+   clip-path à l'aplomb de la pochette ouverte (--ax, posé par le JS). */
 .og-expander {
 	position: absolute;
-	background: var(--content-bg);
 	top: auto;
 	left: 0;
 	width: 100%;
-	margin-top: 10px;
+	box-sizing: content-box;
+	padding-top: 10px;
 	text-align: left;
 	height: 0;
 	overflow: hidden;
+	clip-path: polygon(0 10px, calc(var(--ax) - 10px) 10px, var(--ax) 0, calc(var(--ax) + 10px) 10px, 100% 10px, 100% 100%, 0 100%);
+}
+
+.og-expander::before,
+.og-expander::after {
+	content: "";
+	position: absolute;
+	pointer-events: none;
+}
+
+.og-expander::before {
+	inset: -100px;
+	background: linear-gradient(var(--scrim), var(--scrim)), var(--cover) center / cover no-repeat;
+	filter: blur(50px);
+}
+
+/* Ombre intérieure, estompée sous la flèche pour ne pas la couper du panneau */
+.og-expander::after {
+	inset: 10px 0 0 0;
+	box-shadow: inset 0 12px 16px -12px rgba(0, 0, 0, 0.5), inset 0 -12px 16px -12px rgba(0, 0, 0, 0.5);
+	-webkit-mask-image: radial-gradient(ellipse 45px 18px at var(--ax) 0, transparent 25%, #000 100%);
+	mask-image: radial-gradient(ellipse 45px 18px at var(--ax) 0, transparent 25%, #000 100%);
 }
 
 .og-expander-inner {
+	position: relative;
+	z-index: 1;
 	padding: 30px 30px;
 	height: 100%;
+}
+
+.og-actions {
+	position: absolute;
+	inset: 0;
+	grid-template-rows: 100%;
+	pointer-events: none;
+}
+
+.og-actions > div {
+	position: relative;
+}
+
+.og-close,
+.og-share {
+	pointer-events: auto;
 }
 
 .og-close {
@@ -72,7 +146,7 @@
 	width: 32px;
 	height: 32px;
 	top: 20px;
-	right: 20px;
+	right: 0;
 	cursor: pointer;
 }
 
@@ -102,7 +176,7 @@
 	width: 32px;
 	height: 32px;
 	bottom: 20px;
-	right: 20px;
+	right: 0;
 	cursor: pointer;
 	transition: all 0.3s ease;
 }
@@ -133,10 +207,16 @@
 	opacity: 0.4;
 }
 
+/* Une seule colonne : la largeur de grille est trop étroite, on revient aux bords de l'écran */
 @media screen and (max-width: 650px) {
-	.og-share {
-		bottom: 15px;
-		right: 15px;
+	.header-actions,
+	.og-actions {
+		display: block;
+		padding: 0 15px;
+	}
+
+	.og-actions > div {
+		height: 100%;
 	}
 }
 
@@ -157,20 +237,38 @@
 }
 
 .og-fullimg iframe {
-	max-width: 600px;
-	width: 80%;
-	height: 330px;
+	max-width: 720px;
+	width: 90%;
+	height: auto;
+	aspect-ratio: 16/9;
 	margin: 0 auto;
 	display: block;
 }
 
 .og-expander-inner h3 {
 	font-weight: 300;
-	font-size: 36px;
-	padding: 10px 0 10px;
+	font-size: 28px;
+	padding: 10px 40px 6px;
 	margin-bottom: 0;
 	text-align: center;
 	color: var(--text-color);
+}
+
+.og-artist {
+	display: block;
+	font-size: 12px;
+	font-weight: 400;
+	letter-spacing: 0.2em;
+	text-transform: uppercase;
+	opacity: 0.7;
+}
+
+.og-tags {
+	text-align: center;
+	font-size: 13px;
+	letter-spacing: 0.05em;
+	color: var(--link-color);
+	opacity: 0.7;
 }
 
 .og-loading {

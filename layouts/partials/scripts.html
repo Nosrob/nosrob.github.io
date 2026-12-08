@@ -176,7 +176,10 @@
 						this.$fullimage = $( '<div class="og-fullimg" style="width: 100%; text-align: center;"></div>' ).append( this.$loading );
 						this.$closePreview = $( '<span class="og-close"></span>' );
 						this.$shareButton = $( '<span class="og-share" title="Copier le lien"></span>' );
-						this.$previewInner = $( '<div class="og-expander-inner"></div>' ).append( this.$closePreview, this.$shareButton, this.$title, this.$fullimage );
+						this.$tags = $( '<p class="og-tags"></p>' );
+						this.$actions = $( '<div class="og-actions grid-align"><div></div></div>' );
+						this.$actions.children().append( this.$closePreview, this.$shareButton );
+						this.$previewInner = $( '<div class="og-expander-inner"></div>' ).append( this.$actions, this.$title, this.$tags, this.$fullimage );
 						this.$previewEl = $( '<div class="og-expander"></div>' ).append( this.$previewInner );
 						this.$item.append( this.getEl() );
 						if( support ) {
@@ -189,6 +192,13 @@
 						if( $item ) {
 							this.$item = $item;
 						}
+
+						// Fond flouté = pochette (URL absolue : une url() relative en variable CSS
+						// serait résolue depuis le dossier css/) ; --ax = centre de la pochette
+						this.$previewEl.css( {
+							'--cover' : 'url("' + this.$item.find( 'img' ).prop( 'src' ) + '")',
+							'--ax' : ( this.$item.offset().left + this.$item.outerWidth() / 2 ) + 'px'
+						} );
 
 						if( current !== -1 ) {
 							var $currentItem = $items.eq( current );
@@ -208,7 +218,14 @@
 							content : $itemEl.data( 'content' )
 						};
 
-						this.$title.html( this.eldata.title );
+						// "Artiste - Morceau" : artiste en surtitre, morceau en grand
+						var parts = String( this.eldata.title ).split( ' - ' );
+						this.$title.empty();
+						if( parts.length > 1 ) {
+							this.$title.append( $( '<span class="og-artist"></span>' ).text( parts.shift() ) );
+						}
+						this.$title.append( document.createTextNode( parts.join( ' - ' ) ) );
+						this.$tags.text( $itemEl.attr( 'data-tags' ) || '' );
 
 						if( typeof this.$largeImg != 'undefined' ) {
 							this.$largeImg.remove();
@@ -292,16 +309,9 @@
 					},
 					calcHeight : function() {
 
-						var heightPreview = Math.min(Math.max(winsize.height - this.$item.data( 'height' ) - marginExpanded, 400), 450),
-							itemHeight = winsize.height;
-
-						if( heightPreview < settings.minHeight ) {
-							heightPreview = Math.min(settings.minHeight, 450);
-							itemHeight = heightPreview + this.$item.data( 'height' ) + marginExpanded;
-						}
-
-						this.height = heightPreview;
-						this.itemHeight = itemHeight;
+						// 650px = breakpoint mobile de component.css (lecteur plus petit)
+						this.height = winsize.width <= 650 ? 480 : 600;
+						this.itemHeight = this.height + this.$item.data( 'height' ) + marginExpanded;
 
 					},
 					setHeights : function() {

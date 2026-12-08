@@ -16,8 +16,10 @@
 						   data-description="{{.Params.description | default .Summary}}"
 						   data-buttontext="{{.Site.Params.buttontext | default "Read article"}}"
 						   data-content="{{.Content | htmlEscape}}"
+						   data-tags="{{ delimit (.Params.tags | default slice) " · " }}"
 						   data-article-id="{{.File.ContentBaseName}}">
 							<img src="{{.Params.thumb | default "images/thumbs/1.png"}}" alt="{{.Params.alt | default .Title}}"/>
+							<span class="og-title">{{.Title}}</span>
 						</a>
 					</li>
 					{{ end }}
