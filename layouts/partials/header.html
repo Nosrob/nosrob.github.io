@@ -1,5 +1,5 @@
 			<header class="clearfix">
-				<div class="grid-align header-actions"><button id="theme-toggle" class="theme-toggle" title="Toggle theme">○</button></div>
+				<div class="grid-align header-actions"><button id="theme-toggle" class="theme-toggle" type="button" aria-label="Changer de thème"><svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg><svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg></button></div>
 				<h1>{{ with .Site.Params.title }}{{ . | markdownify }}{{ end }}<span>{{ with .Site.Params.subtitle }}{{ . | markdownify }}{{ end }}</span></h1>
 				{{- /* Onde centrale : sinusoïde sous enveloppe en cloche décentrée et modulée (asymétrique), plate aux deux bouts
 				       pour se raccorder aux lignes tirées en CSS (.waveform::before/::after). */ -}}
@@ -11,7 +11,9 @@
 					{{- $y := sub 40 (mul 40 (mul $mod (mul (math.Pow 2.718 (mul -1 (mul $u $u))) (math.Sin (mul $t 0.21))))) }}
 					{{- $pts = $pts | append (printf "%d,%.1f" $x $y) }}
 				{{- end }}
-				<div class="waveform" aria-hidden="true">
-					<svg viewBox="0 0 240 80"><polyline points="{{ delimit $pts " " }}"/></svg>
+				<div class="grid-align header-line">
+					<div class="waveform" aria-hidden="true">
+						<svg viewBox="0 0 240 80"><polyline points="{{ delimit $pts " " }}"/></svg>
+					</div>
 				</div>
 			</header>

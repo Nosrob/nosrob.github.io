@@ -99,34 +99,7 @@ a {
 	padding: 50px 20px;
 }
 
-.theme-toggle {
-	position: absolute;
-	top: 20px;
-	right: 20px;
-	background: transparent;
-	border: none;
-	width: 32px;
-	height: 32px;
-	font-size: 14px;
-	cursor: pointer;
-	display: flex;
-	align-items: center;
-	justify-content: center;
-	transition: all 0.2s ease;
-	color: #888;
-	opacity: 0.7;
-}
-
-.theme-toggle:hover {
-	opacity: 1;
-	background: rgba(0,0,0,0.05);
-}
-
-.container > header {
-	position: relative;
-}
-
-/* Header : onde centrale prolongée par une ligne plate sur toute la largeur */
+/* Header : onde centrale prolongée par une ligne plate jusqu'aux bords de la grille des pochettes */
 .container > header {
 	width: 100%;
 	max-width: none;
@@ -144,11 +117,24 @@ a {
 	content: "";
 	flex: 1;
 	height: 4px;
-	background: currentColor;
+	background: linear-gradient(to right, transparent, currentColor);
+}
+
+/* Les deux lignes s'estompent et s'affinent jusqu'à 0 vers les bords, et rejoignent
+   l'onde à pleine opacité et pleine épaisseur */
+.waveform::before,
+.waveform::after {
+	clip-path: polygon(0 50%, 100% 0, 100% 100%);
+}
+
+.waveform::after {
+	transform: scaleX(-1);
 }
 
 .waveform svg {
 	flex: none;
+	/* Chevauche les lignes d'1px : évite un liseré au raccord quand l'onde tombe sur un demi-pixel */
+	margin: 0 -1px;
 	width: 240px;
 	height: 80px;
 	fill: none;
@@ -164,13 +150,51 @@ a {
 	right: 0;
 }
 
+/* Bouton de thème : soleil en mode sombre, lune en mode clair (l'icône annonce le mode cible) */
 .theme-toggle {
-	position: static;
 	justify-self: end;
+	width: 36px;
+	height: 36px;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	background: transparent;
+	border: none;
+	border-radius: 50%;
+	cursor: pointer;
+	color: var(--text-color);
+	opacity: 0.6;
+	transition: opacity 0.2s ease, background-color 0.2s ease;
 }
 
-@media screen and (max-width: 650px) {
-	.theme-toggle { margin-left: auto; }
+.theme-toggle:hover,
+.theme-toggle:focus-visible {
+	opacity: 1;
+	background: color-mix(in srgb, currentColor 10%, transparent);
+}
+
+.theme-toggle:focus-visible {
+	outline: 2px solid currentColor;
+	outline-offset: 2px;
+}
+
+.theme-toggle svg {
+	width: 20px;
+	height: 20px;
+	fill: none;
+	stroke: currentColor;
+	stroke-width: 2;
+	stroke-linecap: round;
+	stroke-linejoin: round;
+}
+
+.theme-toggle .icon-sun,
+[data-theme="dark"] .theme-toggle .icon-moon {
+	display: none;
+}
+
+[data-theme="dark"] .theme-toggle .icon-sun {
+	display: block;
 }
 
 /* Pied de page vide : juste de l'air sous la grille */

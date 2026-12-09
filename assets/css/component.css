@@ -209,7 +209,6 @@
 
 /* Une seule colonne : la largeur de grille est trop étroite, on revient aux bords de l'écran */
 @media screen and (max-width: 650px) {
-	.header-actions,
 	.og-actions {
 		display: block;
 		padding: 0 15px;

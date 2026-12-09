@@ -13,10 +13,17 @@
 		color: {{ .Site.Params.bodytextcolor }};
 		}
 		</style>
-		<link rel="stylesheet" type="text/css" href="{{ .Site.BaseURL }}css/default.css" />
-		<link rel="stylesheet" type="text/css" href="{{ .Site.BaseURL }}css/component.css" />
+		{{- /* Empreinte du contenu dans le nom du fichier : le navigateur recharge dès qu'il change */}}
+		{{- with resources.Get "css/default.css" | fingerprint }}
+		<link rel="stylesheet" type="text/css" href="{{ .RelPermalink }}" />
+		{{- end }}
+		{{- with resources.Get "css/component.css" | fingerprint }}
+		<link rel="stylesheet" type="text/css" href="{{ .RelPermalink }}" />
+		{{- end }}
 		{{ range .Site.Params.custom_css }}
 			<link rel="stylesheet" href="{{ . }}">
 		{{ end }}
 		<script src="{{ .Site.BaseURL }}js/modernizr.custom.js"></script>
-		<script src="{{ .Site.BaseURL }}js/theme-toggle.js"></script>
+		{{- with resources.Get "js/theme-toggle.js" | fingerprint }}
+		<script src="{{ .RelPermalink }}"></script>
+		{{- end }}
