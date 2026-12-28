@@ -5,7 +5,7 @@ draft: false
 description: ""
 thumb: "images/thumbs/jazztronik-samurai-samba-house-remix.jpg"
 alt: "Jazztronik - SAMURAI (Samba House Remix)"
-tags: ["house"]
+tags: ["house", "jazz"]
 categories: []
 ---
 
